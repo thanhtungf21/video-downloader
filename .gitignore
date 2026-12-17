@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+dist/
+vendor/
+*.part
+*.log
+.DS_Store
+
+# Rust / Tauri
+target/
+src-tauri/gen/

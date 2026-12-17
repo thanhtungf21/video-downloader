@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TVideo Downloader</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>TVideo Downloader <span id="version" class="version"></span></h1>
+      <button id="update" type="button">Cập nhật công cụ</button>
+    </header>
+
+    <form id="add-form" class="card" novalidate>
+      <label for="url">Đường dẫn video</label>
+      <input id="url" type="url" placeholder="https://…" autocomplete="off" spellcheck="false" aria-describedby="status">
+
+      <div class="row">
+        <label for="quality">Tối đa</label>
+        <select id="quality">
+          <option value="360">360p</option>
+          <option value="480">480p</option>
+          <option value="720">720p</option>
+          <option value="1080" selected>1080p</option>
+        </select>
+        <span class="subtle">MP4</span>
+        <button id="choose" type="button" class="push">Chọn thư mục</button>
+      </div>
+      <p class="subtle folder">Lưu vào: <span id="folder"></span></p>
+
+      <label class="check"><input id="authorized" type="checkbox"> Tôi có quyền tải nội dung này.</label>
+      <button id="add" type="submit" class="primary">Thêm vào hàng đợi</button>
+    </form>
+
+    <p id="status" class="status" role="status" aria-live="polite">Sẵn sàng</p>
+
+    <div id="bar" class="bar" role="progressbar" aria-label="Tiến trình tác vụ hiện tại"
+         aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div id="bar-fill" class="bar-fill"></div>
+      <span id="bar-text" class="bar-text"></span>
+    </div>
+
+    <div class="row">
+      <button id="cancel" type="button" disabled>Hủy tác vụ hiện tại</button>
+      <button id="open" type="button" class="push">Mở thư mục video</button>
+    </div>
+
+    <section class="panel queue" aria-labelledby="queue-title">
+      <h2 id="queue-title" class="visually-hidden">Hàng đợi</h2>
+      <table>
+        <thead>
+          <tr><th scope="col">Nguồn</th><th scope="col">Chất lượng</th><th scope="col">Trạng thái</th></tr>
+        </thead>
+        <tbody id="jobs"></tbody>
+      </table>
+      <p id="empty" class="empty">Hàng đợi trống. Dán đường dẫn ở trên để bắt đầu.</p>
+    </section>
+
+    <section class="panel log-panel" aria-labelledby="log-title">
+      <h2 id="log-title" class="visually-hidden">Nhật ký</h2>
+      <pre id="log" class="log" tabindex="0" aria-label="Nhật ký"></pre>
+    </section>
+  </main>
+</body>
+</html>
