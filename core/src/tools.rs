@@ -282,10 +282,11 @@ mod tests {
         {
             let enc = xz2::write::XzEncoder::new(File::create(&arc).unwrap(), 6);
             let mut builder = tar::Builder::new(enc);
+            // Real archives hold ffmpeg.exe on Windows; mirror that so the test runs on both OSes.
             for (path, data) in [
-                ("release/doc/ffmpeg", b"doc".as_slice()),
-                ("release/bin/ffmpeg", b"sample".as_slice()),
-                ("release/bin/ffprobe", b"probe".as_slice()),
+                (format!("release/doc/{}", exe_name("ffmpeg")), b"doc".as_slice()),
+                (format!("release/bin/{}", exe_name("ffmpeg")), b"sample".as_slice()),
+                (format!("release/bin/{}", exe_name("ffprobe")), b"probe".as_slice()),
             ] {
                 let mut header = tar::Header::new_gnu();
                 header.set_size(data.len() as u64);

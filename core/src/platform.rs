@@ -90,8 +90,9 @@ pub fn stop_tree(pid: u32) {
     }
     #[cfg(windows)]
     {
+        let pid = pid.to_string();
         let _ = command("taskkill")
-            .args(["/PID", &pid.to_string(), "/T", "/F"])
+            .args(["/PID", pid.as_str(), "/T", "/F"])
             .stdout(Stdio::null())
             .stderr(Stdio::null())
             .status();

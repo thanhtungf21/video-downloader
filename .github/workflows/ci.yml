@@ -8,6 +8,11 @@ on:
 permissions:
   contents: read
 
+# Same shell on Windows and Linux so output (and the problem matcher) behave alike.
+defaults:
+  run:
+    shell: bash
+
 env:
   # Plain output so the problem matcher can turn rustc errors into annotations.
   CARGO_TERM_COLOR: never
